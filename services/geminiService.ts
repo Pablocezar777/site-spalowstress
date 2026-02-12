@@ -1,12 +1,17 @@
-import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+import { GoogleGenAI } from "@google/genai";
 
 export const generatePetNameIdeas = async (
   petType: string,
   personality: string
 ): Promise<string> => {
   try {
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+      return "Para usar o gerador de nomes, configure sua API KEY no ambiente ou Modo Admin.";
+    }
+
+    const ai = new GoogleGenAI({ apiKey: apiKey });
     const prompt = `
       Eu preciso de ideias de nomes criativos e únicos para um(a) ${petType} que tem uma personalidade ${personality}.
       Forneça uma lista de 5 nomes com uma explicação muito breve (3-4 palavras) para cada um.

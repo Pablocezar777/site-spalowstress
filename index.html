@@ -13,20 +13,15 @@
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://spalowstress.com.br/" />
     <meta property="og:title" content="Spa Low Stress | O Banho do Futuro" />
     <meta property="og:description" content="Muito mais que um banho, um processo de confiança e bem-estar emocional para seu pet." />
     <meta property="og:image" content="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=1000" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://spalowstress.com.br/" />
-    <meta property="twitter:title" content="Spa Low Stress | O Banho do Futuro" />
-    <meta property="twitter:description" content="Muito mais que um banho, um processo de confiança e bem-estar emocional para seu pet." />
-    <meta property="twitter:image" content="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=1000" />
-
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+      // Shim para o process.env não quebrar o site em hospedagens estáticas (como Hostinger)
+      window.process = window.process || { env: { API_KEY: "" } };
+
       tailwind.config = {
         theme: {
           extend: {
@@ -58,9 +53,23 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
       body {
         font-family: 'Quicksand', sans-serif;
         scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      #root {
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
       }
       /* Custom Scrollbar */
       ::-webkit-scrollbar {
@@ -91,6 +100,6 @@
 </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>
