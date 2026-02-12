@@ -1,4 +1,5 @@
 
+# 1. Configuração de Roteamento para React (SPA)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -9,16 +10,23 @@
   RewriteRule . /index.html [L]
 </IfModule>
 
-# Adiciona o MIME Type correto para arquivos TSX caso o servidor não reconheça
-AddType application/javascript .tsx
-AddType application/javascript .ts
+# 2. Forçar MIME Type para arquivos TypeScript/React
+# Isso resolve o erro "application/octet-stream"
+<IfModule mod_mime.c>
+    AddType application/javascript .ts
+    AddType application/javascript .tsx
+</IfModule>
 
-# Impedir listagem de diretórios por segurança
+<FilesMatch "\.(ts|tsx)$">
+    ForceType application/javascript
+    Header set Content-Type "application/javascript"
+</FilesMatch>
+
+# 3. Segurança e Performance
 Options -Indexes
-
-# Cache básico para imagens e fontes
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 month"
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
 </IfModule>
